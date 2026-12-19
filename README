@@ -1,0 +1,24 @@
+meta-productxy
+==============
+
+Yocto layer for the OpenAMP evaluation on the PHYTEC phyCORE-AM64x
+(phyBOARD-Electra, MACHINE = phyboard-electra-am64xx-2, DISTRO = ampliphy).
+
+It is checked out as sources/meta-productxy by the manifest
+https://github.com/yocto-openamp/am64_openamp_manifest.
+Build documentation: https://github.com/yocto-openamp/am64_openamp
+
+Contents
+--------
+
+* recipes-images/images/phytec-headless-image.bbappend
+  Adds ti-rpmsg-char-examples to phytec-headless-image.
+
+Dependencies
+------------
+
+* core (poky)
+* ampliphy (meta-ampliphy)
+* meta-ti-bsp (meta-ti)
+
+Base BSP: BSP-Yocto-Ampliphy-AM64x-PD25.2.0 (Yocto 5.0 Scarthgap).
