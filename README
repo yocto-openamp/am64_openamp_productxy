@@ -17,8 +17,8 @@ Contents
 Dependencies
 ------------
 
-* core (poky)
+* core (openembedded-core)
 * ampliphy (meta-ampliphy)
 * meta-ti-bsp (meta-ti)
 
-Base BSP: BSP-Yocto-Ampliphy-AM64x-PD25.2.0 (Yocto 5.0 Scarthgap).
+Base BSP: BSP-Yocto-Ampliphy-AM64x-PD26.1.0 (Yocto 6.0 Wrynose).
