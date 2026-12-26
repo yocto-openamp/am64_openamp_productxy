@@ -2,7 +2,8 @@ meta-productxy
 ==============
 
 Yocto layer for the OpenAMP evaluation on the PHYTEC phyCORE-AM64x
-(phyBOARD-Electra, MACHINE = phyboard-electra-am64xx-2, DISTRO = ampliphy).
+(phyBOARD-Electra, MACHINE = phyboard-electra-am64xx-2, DISTRO = ampliphy-rauc;
+DISTRO = ampliphy builds without RAUC and without the partition for /home/app).
 
 It is checked out as sources/meta-productxy by the manifest
 https://github.com/yocto-openamp/am64_openamp_manifest.
@@ -12,7 +13,15 @@ Contents
 --------
 
 * recipes-images/images/phytec-headless-image.bbappend
-  Adds ti-rpmsg-char-examples to phytec-headless-image.
+  Adds ti-rpmsg-char-examples and app-user to phytec-headless-image.
+  RAUC builds: selects the partition layout below and mounts /home/app.
+* files/partup/layout-rauc-k3-app.yaml
+  PHYTEC's RAUC layout plus the persistent partition 'app' (mmcblk0p8).
+* recipes-core/app-user/app-user.bb
+  User 'app': ssh login, passwordless sudo, setup of /home/app.
+  Set your public key in build/conf/local.conf: APP_AUTHORIZED_KEYS.
+* recipes-bsp/u-boot/u-boot-phytec_%.bbappend
+  Selects tiboot3.bin for a GP chip. Remove it for a board with a HS-FS chip.
 * recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend
   Fetches tpm2-pkcs11 from the Buildroot mirror, release 1.10.1 was removed upstream.
 

@@ -4,3 +4,18 @@
 # (rpmsg_char_simple, rpmsg_char_benchmark), a subpackage of
 # meta-ti-bsp/recipes-ti/ti-rpmsg-char/ti-rpmsg-char_git.bb.
 IMAGE_INSTALL:append = " ti-rpmsg-char-examples"
+
+# User 'app', see recipes-core/app-user.
+IMAGE_INSTALL:append = " app-user"
+
+# RAUC builds (DISTRO = "ampliphy-rauc", override 'update'): persistent
+# partition for /home/app, shared by system A and B.
+# The layout and the fstab entry belong together.
+PARTUP_LAYOUT_CONFIG:update:k3 = "layout-rauc-k3-app.yaml"
+
+APP_HOME_DEV ?= "/dev/mmcblk${EMMC_DEV}p8"
+
+add_app_home_to_fstab() {
+    echo "${APP_HOME_DEV}  /home/app  ext4  defaults,nofail,noatime  0  2" >> ${IMAGE_ROOTFS}${sysconfdir}/fstab
+}
+ROOTFS_POSTPROCESS_COMMAND:append:update = " add_app_home_to_fstab"
