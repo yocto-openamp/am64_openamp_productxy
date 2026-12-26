@@ -1,0 +1,12 @@
+[Unit]
+Description=Set owner and default files of /home/app
+Requires=home-app.mount
+After=home-app.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/systemd-tmpfiles --create /usr/share/app-user/app-home.conf
+
+[Install]
+WantedBy=multi-user.target
