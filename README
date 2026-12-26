@@ -13,6 +13,8 @@ Contents
 
 * recipes-images/images/phytec-headless-image.bbappend
   Adds ti-rpmsg-char-examples to phytec-headless-image.
+* recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend
+  Fetches tpm2-pkcs11 from the Buildroot mirror, release 1.10.1 was removed upstream.
 
 Dependencies
 ------------
