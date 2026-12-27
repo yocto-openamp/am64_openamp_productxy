@@ -28,6 +28,9 @@ Contents
 * recipes-core/ssh-host-key/ssh-host-key.bb
   Fixed ssh host key, so the fingerprint does not change.
   Set the path of the private key in build/conf/local.conf: SSH_HOST_ECDSA_KEY_FILE.
+* recipes-containers/docker-bin/docker-bin_*.bb
+  Docker, official static binaries. Images and containers are stored in
+  /home/app/.docker-data, so they survive a RAUC update.
 * recipes-devtools/uv-bin/uv-bin_*.bb
   uv, official static binary.
 * recipes-support/dnsmasq/dnsmasq_%.bbappend

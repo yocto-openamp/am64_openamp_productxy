@@ -32,7 +32,7 @@ IMAGE_INSTALL:append = " \
 "
 
 # Prebuilt binaries: nothing to compile
-IMAGE_INSTALL:append = " uv-bin"
+IMAGE_INSTALL:append = " docker-bin uv-bin"
 
 # RAUC builds (DISTRO = "ampliphy-rauc", override 'update'): persistent
 # partition for /home/app, shared by system A and B.

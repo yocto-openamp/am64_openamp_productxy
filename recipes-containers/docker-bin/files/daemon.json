@@ -1,0 +1,5 @@
+{
+  "data-root": "/home/app/.docker-data",
+  "ip6tables": false,
+  "log-driver": "local"
+}
