@@ -6,8 +6,8 @@ Yocto layer for the OpenAMP evaluation on the PHYTEC phyCORE-AM64x
 DISTRO = ampliphy builds without RAUC and without the partition for /home/app).
 
 It is checked out as sources/meta-productxy by the manifest
-https://github.com/yocto-openamp/am64_openamp_manifest.
-Build documentation: https://github.com/yocto-openamp/am64_openamp
+default.xml in https://github.com/yocto-openamp/am64_openamp,
+which also contains the build documentation.
 
 Contents
 --------
