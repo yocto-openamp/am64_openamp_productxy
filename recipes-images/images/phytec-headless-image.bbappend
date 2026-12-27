@@ -22,6 +22,7 @@ IMAGE_INSTALL:append = " \
     gperf \
     iperf3 \
     iproute2 \
+    ldd \
     libgpiod \
     libgpiod-tools \
     lsof \
