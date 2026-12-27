@@ -11,6 +11,29 @@ IMAGE_INSTALL:append = " app-user"
 # Fixed ssh host key, see recipes-core/ssh-host-key.
 IMAGE_INSTALL:append = " ssh-host-key"
 
+# Tools
+IMAGE_INSTALL:append = " \
+    binutils \
+    curl \
+    dnsmasq \
+    dpkg \
+    dtc \
+    file \
+    gperf \
+    iperf3 \
+    iproute2 \
+    libgpiod \
+    libgpiod-tools \
+    lsof \
+    openocd \
+    tio \
+    wget \
+    xz \
+"
+
+# Prebuilt binaries: nothing to compile
+IMAGE_INSTALL:append = " uv-bin"
+
 # RAUC builds (DISTRO = "ampliphy-rauc", override 'update'): persistent
 # partition for /home/app, shared by system A and B.
 # The layout and the fstab entry belong together.

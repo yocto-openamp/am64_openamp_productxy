@@ -28,6 +28,10 @@ Contents
 * recipes-core/ssh-host-key/ssh-host-key.bb
   Fixed ssh host key, so the fingerprint does not change.
   Set the path of the private key in build/conf/local.conf: SSH_HOST_ECDSA_KEY_FILE.
+* recipes-devtools/uv-bin/uv-bin_*.bb
+  uv, official static binary.
+* recipes-support/dnsmasq/dnsmasq_%.bbappend
+  dnsmasq is installed, but not started on boot.
 * recipes-bsp/u-boot/u-boot-phytec_%.bbappend
   Selects tiboot3.bin for a GP chip. Remove it for a board with a HS-FS chip.
 * recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend
