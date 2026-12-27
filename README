@@ -15,6 +15,7 @@ Contents
 * recipes-images/images/phytec-headless-image.bbappend
   Adds ti-rpmsg-char-examples and app-user to phytec-headless-image.
   RAUC builds: selects the partition layout below and mounts /home/app.
+  Adds tools and dnf. The package feed is the PC, by a ssh tunnel.
 * files/partup/layout-rauc-k3-app.yaml
   PHYTEC's RAUC layout plus the persistent partition 'app' (mmcblk0p8).
 * recipes-core/app-user/app-user.bb
@@ -28,6 +29,10 @@ Contents
 * recipes-core/ssh-host-key/ssh-host-key.bb
   Fixed ssh host key, so the fingerprint does not change.
   Set the path of the private key in build/conf/local.conf: SSH_HOST_ECDSA_KEY_FILE.
+* recipes-devtools/uv-bin/uv-bin_*.bb
+  uv, official static binary.
+* recipes-support/dnsmasq/dnsmasq_%.bbappend
+  dnsmasq is installed, but not started on boot.
 * recipes-bsp/u-boot/u-boot-phytec_%.bbappend
   Selects tiboot3.bin for a GP chip. Remove it for a board with a HS-FS chip.
 * recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend
