@@ -36,6 +36,9 @@ IMAGE_INSTALL:append = " \
 IMAGE_FEATURES += "package-management"
 PACKAGE_FEED_URIS = "http://127.0.0.1:8000"
 
+# Containers. Configuration: recipes-containers/container-host-config.
+IMAGE_INSTALL:append = " podman"
+
 # Prebuilt binaries: nothing to compile
 IMAGE_INSTALL:append = " uv-bin"
 
