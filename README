@@ -25,6 +25,9 @@ Contents
 * recipes-core/systemd/systemd-conf_%.bbappend
   Enables mDNS on end0 (X6): the board is reachable as am64xx.local.
   Removes the fixed address 192.168.3.11 of end0, only DHCP is used.
+* recipes-core/ssh-host-key/ssh-host-key.bb
+  Fixed ssh host key, so the fingerprint does not change.
+  Set the path of the private key in build/conf/local.conf: SSH_HOST_ECDSA_KEY_FILE.
 * recipes-bsp/u-boot/u-boot-phytec_%.bbappend
   Selects tiboot3.bin for a GP chip. Remove it for a board with a HS-FS chip.
 * recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend

@@ -8,6 +8,9 @@ IMAGE_INSTALL:append = " ti-rpmsg-char-examples"
 # User 'app', see recipes-core/app-user.
 IMAGE_INSTALL:append = " app-user"
 
+# Fixed ssh host key, see recipes-core/ssh-host-key.
+IMAGE_INSTALL:append = " ssh-host-key"
+
 # RAUC builds (DISTRO = "ampliphy-rauc", override 'update'): persistent
 # partition for /home/app, shared by system A and B.
 # The layout and the fstab entry belong together.
