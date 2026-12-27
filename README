@@ -20,6 +20,11 @@ Contents
 * recipes-core/app-user/app-user.bb
   User 'app': ssh login, passwordless sudo, setup of /home/app.
   Set your public key in build/conf/local.conf: APP_AUTHORIZED_KEYS.
+* recipes-core/base-files/base-files_%.bbappend
+  Sets the hostname 'am64xx'.
+* recipes-core/systemd/systemd-conf_%.bbappend
+  Enables mDNS on end0 (X6): the board is reachable as am64xx.local.
+  Removes the fixed address 192.168.3.11 of end0, only DHCP is used.
 * recipes-bsp/u-boot/u-boot-phytec_%.bbappend
   Selects tiboot3.bin for a GP chip. Remove it for a board with a HS-FS chip.
 * recipes-tpm2/tpm2-pkcs11/tpm2-pkcs11_%.bbappend
